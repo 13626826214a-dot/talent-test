@@ -873,5 +873,131 @@ function createReport(config) {
   continueTest(false);
 })();
 </script>
+
+
+<style id="enh-style">
+.enh{margin:18px 0;display:grid;gap:16px}
+.enh-card{border:1px solid var(--line,#ddd);border-radius:20px;padding:20px;background:var(--surface,#fff);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.enh h2{font-size:19px;margin:0 0 14px}
+.enh-hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line,#ddd);box-shadow:0 14px 36px rgba(0,0,0,.14)}
+.enh-hero img{width:100%;height:300px;object-fit:cover;display:block}
+.enh-hero-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(20,12,8,.78))}
+.enh-hero-cap b{font-size:30px;display:block;line-height:1.15}
+.enh-hero-cap span{opacity:.92;font-size:14px}
+.enh-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.enh-tag{padding:6px 12px;border-radius:999px;background:var(--accent,#e86);color:var(--button-text,#fff);font-size:13px;font-weight:700}
+.enh-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.enh-kpi{text-align:center;padding:14px 4px;border-radius:16px;background:var(--inset,rgba(0,0,0,.05))}
+.enh-kpi b{font-size:24px;display:block}
+.enh-kpi span{font-size:12px;color:var(--muted,#888)}
+.enh-donut{display:flex;align-items:center;gap:18px}
+.enh-donut svg{width:128px;height:128px;flex:none;transform:rotate(-90deg)}
+.enh-bar{margin:12px 0}
+.enh-bar-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.enh-track{height:14px;border-radius:999px;background:var(--inset,rgba(0,0,0,.08));overflow:hidden}
+.enh-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent,#e86),#ffb35c)}
+.enh-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.enh-dim{border:1px solid var(--line,#ddd);border-radius:16px;padding:14px}
+.enh-dim b{font-size:15px}.enh-dim .n{float:right;font-size:20px;font-weight:800;color:var(--accent,#e86)}
+.enh-dim p{font-size:13px;line-height:1.65;color:var(--muted,#666);margin:8px 0 0}
+.enh-scene{padding:14px 0;border-top:1px dashed var(--line,#ddd)}
+.enh-scene:first-of-type{border-top:none}
+.enh-scene b{display:block;margin-bottom:5px}
+.enh-scene p,.enh-deep p{font-size:14.5px;line-height:1.8;margin:0;color:var(--text,#333)}
+.enh-plan{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.enh-plan li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.6}
+.enh-plan i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent,#e86);color:var(--button-text,#fff);font-style:normal;font-weight:800;display:grid;place-items:center;font-size:13px}
+@media(max-width:520px){.enh-kpis{grid-template-columns:repeat(2,1fr)}.enh-grid{grid-template-columns:1fr}.enh-hero img{height:240px}}
+</style>
+<script>
+/*ENHANCED-RESULT-V2*/
+(function(){
+const DATA={"kind": "天赋画像", "dimensions": [{"id": "logic", "label": "逻辑思维", "low": "感性派", "high": "逻辑怪"}, {"id": "creative", "label": "创意想象", "low": "循规蹈矩", "high": "脑洞大开"}, {"id": "social", "label": "社交影响", "low": "独行侠", "high": "感染力强"}, {"id": "hands", "label": "动手实践", "low": "纸上谈兵", "high": "手工达人"}, {"id": "language", "label": "语言表达", "low": "词穷", "high": "妙语连珠"}, {"id": "body", "label": "身体天赋", "low": "宅家派", "high": "运动健将"}], "results": [{"id": "coder", "title": "逻辑极客型", "descriptor": "天生的解题机器", "quote": "万物皆可建模", "summary": "你的逻辑思维是王牌：拆解问题、找规律、搭系统都比别人快。编程、数据、工程、金融分析都是你的主场。", "profile": {"logic": 100, "creative": 50, "social": 30, "hands": 60, "language": 50, "body": 30}}, {"id": "artist", "title": "创意艺术家型", "descriptor": "脑洞就是生产力", "quote": "想象力即超能力", "summary": "你的创意源源不断，审美和表达欲都在线。设计、内容、影视、文创领域最能让你发光，别被枯燥工作磨平。", "profile": {"logic": 40, "creative": 100, "social": 50, "hands": 60, "language": 70, "body": 30}}, {"id": "speaker", "title": "天生演说家型", "descriptor": "一张嘴走天下", "quote": "话说到人心坎里", "summary": "你的语言感染力极强，讲故事、说服人、活跃气氛都是天赋。销售、主播、教师、律师、脱口秀都适合你。", "profile": {"logic": 50, "creative": 70, "social": 90, "hands": 20, "language": 100, "body": 40}}, {"id": "leader", "title": "社交领袖型", "descriptor": "天生C位", "quote": "有你在就有凝聚力", "summary": "你懂人、会组局、能带队，天生适合做组织者。管理、创业、社群、商务拓展是你的赛道。", "profile": {"logic": 60, "creative": 60, "social": 100, "hands": 30, "language": 85, "body": 50}}, {"id": "maker", "title": "动手造物者型", "descriptor": "手比脑子快", "quote": "做出来才算数", "summary": "你的动手能力超强，工具到你手里就听话。工程师、匠人、厨师、修理工、产品经理都吃香。", "profile": {"logic": 70, "creative": 60, "social": 40, "hands": 100, "language": 40, "body": 60}}, {"id": "athlete", "title": "运动天赋型", "descriptor": "身体就是本钱", "quote": "动起来就发光", "summary": "你的身体协调和运动天赋出众，精力也比常人旺盛。体育、健身、舞蹈、户外行业能让你如鱼得水。", "profile": {"logic": 40, "creative": 50, "social": 70, "hands": 60, "language": 40, "body": 100}}, {"id": "writer", "title": "文字魔法师型", "descriptor": "笔下有江湖", "quote": "一句话戳中人心", "summary": "你对文字极其敏感，金句张口就来。写作、编剧、文案、自媒体是你的主场，持续输出必有回响。", "profile": {"logic": 60, "creative": 90, "social": 40, "hands": 20, "language": 100, "body": 20}}, {"id": "strategist", "title": "谋略军师型", "descriptor": "看透局势的人", "quote": "走一步看三步", "summary": "你逻辑和社交双高，既懂事也懂人。咨询、运营、产品、投资领域最适合你这种军师型人才。", "profile": {"logic": 95, "creative": 60, "social": 85, "hands": 30, "language": 80, "body": 30}}, {"id": "designer", "title": "审美设计师型", "descriptor": "眼睛就是尺", "quote": "好看是一种能力", "summary": "你的审美和创意结合得极好，对色彩构图天生敏感。UI、品牌、时尚、空间设计都是你的舞台。", "profile": {"logic": 50, "creative": 100, "social": 50, "hands": 70, "language": 50, "body": 30}}, {"id": "healer", "title": "治愈陪伴者型", "descriptor": "温暖有力量", "quote": "听你说话就安心", "summary": "你的共情和表达让你成为朋友的树洞。心理、教育、医疗、服务行业最需要你这种治愈型人才。", "profile": {"logic": 50, "creative": 60, "social": 95, "hands": 40, "language": 90, "body": 40}}, {"id": "explorer", "title": "全能探索者型", "descriptor": "什么都想试试", "quote": "人生是游乐场", "summary": "你各项天赋均衡又好奇心旺盛，学什么都快。适合跨界发展，别急着定型，探索本身就是你的路。", "profile": {"logic": 75, "creative": 80, "social": 75, "hands": 70, "language": 70, "body": 70}}, {"id": "craftsman", "title": "匠人专注型", "descriptor": "慢工出细活", "quote": "一件事做到极致", "summary": "你专注、耐心、动手强，能在一件事上深耕十年。手艺、技术、专业领域里，时间会给你复利。", "profile": {"logic": 80, "creative": 50, "social": 30, "hands": 95, "language": 40, "body": 50}}], "interp": {"logic": ["感性驱动多过理性分析。", "逻辑在线，复杂问题能拆解。", "逻辑怪，万物皆可建模找规律。"], "creative": ["循规蹈矩，喜欢成熟可靠的路。", "有想法，能在框架里玩出花。", "脑洞大开，创意就是你的生产力。"], "social": ["独行侠，享受一个人做事。", "社交不怵，组局也能参与。", "感染力强，天生适合带队和连接人。"], "hands": ["纸上谈兵型，动手意愿不高。", "动手能力不错，做成品有成就感。", "手工达人，工具到你手里就听话。"], "language": ["词穷时刻多，表达靠行动补。", "能说清想法，沟通基本顺畅。", "妙语连珠，一张嘴走天下。"], "body": ["宅家派，运动靠意志力。", "身体协调还行，坚持能进步。", "运动健将，动起来就发光。"]}, "scenes": [["靠什么吃饭", "把最高维度练成可交付的技能，再找到愿意付费的人，就是你的赚钱主线。"], ["组队时", "找和你互补的人：你缺的维度，队友来补，组合技比单打独斗强得多。"], ["每周投入", "天赋不练会钝。每周至少给最高维度投入3小时，三个月后差距就拉开了。"]], "plan": ["选最高维度，定一个小目标", "投入1小时刻意练习", "做出一个可展示的小成品", "找互补型朋友聊聊合作", "把技能发到社交平台试水", "研究这个天赋的变现路径", "复盘本周投入，调整下周计划"]};const ART_SRC=(document.getElementById('cover-artwork')||{}).src||'';
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function enhance(){
+ const titleEl=document.querySelector('.report-title');
+ if(!titleEl||document.querySelector('.enh'))return;
+ const title=titleEl.textContent.trim();
+ const result=DATA.results.find(r=>r.title===title)||DATA.results[0];
+ const scores={};
+ document.querySelectorAll('.axis').forEach(a=>{
+   const label=a.querySelector('strong')?.textContent.trim();
+   const m=a.textContent.match(/(\d+)\s*\/\s*100/);
+   const dim=DATA.dimensions.find(d=>d.label===label);
+   if(dim&&m)scores[dim.id]=+m[1];
+ });
+ if(!Object.keys(scores).length)Object.assign(scores,result.profile);
+ const dims=DATA.dimensions.map(d=>({...d,score:scores[d.id]??result.profile[d.id]??0})).sort((a,b)=>b.score-a.score);
+ const top=dims[0],second=dims[1],low=dims[dims.length-1];
+ const avg=Math.round(dims.reduce((s,d)=>s+d.score,0)/dims.length);
+ const sim=r=>Math.max(0,Math.round(100-DATA.dimensions.reduce((s,d)=>s+Math.abs((scores[d.id]??0)-r.profile[d.id]),0)/DATA.dimensions.length));
+ const match=sim(result);
+ const others=DATA.results.filter(r=>r.id!==result.id).map(r=>({r,s:sim(r)})).sort((a,b)=>b.s-a.s).slice(0,3);
+ const wrap=el('div','enh');
+ // hero image
+ if(ART_SRC){
+   const hero=el('div','enh-hero');
+   const img=el('img');img.src=ART_SRC;img.alt=result.title;
+   const cap=el('div','enh-hero-cap','<b>'+esc(result.title)+'</b><span>'+esc(result.descriptor)+' · 「'+esc(result.quote)+'」</span>');
+   hero.append(img,cap);wrap.append(hero);
+ }
+ // KPI + donut
+ const C=2*Math.PI*52,off=C*(1-match/100);
+ const dash=el('section','enh-card');
+ dash.innerHTML='<h2>📊 你的'+DATA.kind+'数据总览</h2>'
+  +'<div class="enh-donut"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" fill="none" stroke="rgba(128,128,128,.18)" stroke-width="14"/>'
+  +'<circle cx="64" cy="64" r="52" fill="none" stroke="var(--accent,#e86)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/></svg>'
+  +'<div><b style="font-size:34px">'+match+'%</b><div>与「'+esc(result.title)+'」画像匹配度</div>'
+  +'<div class="enh-tags"><span class="enh-tag">'+esc(top.label)+' '+top.score+'</span><span class="enh-tag">'+esc(second.label)+' '+second.score+'</span><span class="enh-tag">'+esc(result.descriptor)+'</span></div></div></div>'
+  +'<div class="enh-kpis" style="margin-top:16px">'
+  +'<div class="enh-kpi"><b>'+match+'%</b><span>画像匹配度</span></div>'
+  +'<div class="enh-kpi"><b>'+top.score+'</b><span>最高 · '+esc(top.label)+'</span></div>'
+  +'<div class="enh-kpi"><b>'+avg+'</b><span>维度平均分</span></div>'
+  +'<div class="enh-kpi"><b>'+(top.score-low.score)+'</b><span>维度落差</span></div></div>';
+ wrap.append(dash);
+ // sorted bars
+ const bars=el('section','enh-card','<h2>📈 维度排行榜（从高到低）</h2>');
+ dims.forEach((d,i)=>{
+   bars.append(el('div','enh-bar','<div class="enh-bar-row"><span>'+(i+1)+'. '+esc(d.label)+' <small>'+esc(d.low)+' → '+esc(d.high)+'</small></span><b>'+d.score+'</b></div><div class="enh-track"><div class="enh-fill" style="width:'+d.score+'%"></div></div>'));
+ });
+ wrap.append(bars);
+ // dimension cards
+ const grid=el('section','enh-card','<h2>🧭 逐维度深度解读</h2>');
+ const g=el('div','enh-grid');
+ dims.forEach(d=>{
+   const band=d.score>=67?2:d.score>=34?1:0;
+   const txt=(DATA.interp[d.id]||[])[band]||'';
+   g.append(el('div','enh-dim','<b>'+esc(d.label)+'</b><span class="n">'+d.score+'</span><div class="enh-track" style="margin-top:10px"><div class="enh-fill" style="width:'+d.score+'%"></div></div><p>'+esc(txt)+'</p>'));
+ });
+ grid.append(g);wrap.append(grid);
+ // deep detail
+ const deep=el('section','enh-card enh-deep','<h2>🔍 深度解读：'+esc(result.title)+'</h2>'
+  +'<p>'+esc(result.summary)+'</p>'
+  +'<p style="margin-top:12px">你的画像里最突出的是<b>'+esc(top.label)+'（'+top.score+'分）</b>和<b>'+esc(second.label)+'（'+second.score+'分）</b>，这决定了你给人的第一印象；相对低调的是<b>'+esc(low.label)+'（'+low.score+'分）</b>，它不是缺点，而是你容易忽略、补上后提升最明显的一块。维度落差 '+(top.score-low.score)+' 分，说明你的风格鲜明、不容易被替代，扬长避短比全面补课更适合你。</p>');
+ wrap.append(deep);
+ // scenes
+ const scenes=el('section','enh-card','<h2>🎬 三个典型场景</h2>');
+ DATA.scenes.forEach(s=>scenes.append(el('div','enh-scene','<b>'+esc(s[0])+'</b><p>'+esc(s[1])+'</p>')));
+ wrap.append(scenes);
+ // second face
+ const secondFace=el('section','enh-card','<h2>🪞 你的第二面（接近的其他结果）</h2>');
+ others.forEach(o=>{
+   secondFace.append(el('div','enh-bar','<div class="enh-bar-row"><span>'+esc(o.r.title)+' <small>'+esc(o.r.descriptor)+'</small></span><b>'+o.s+'%</b></div><div class="enh-track"><div class="enh-fill" style="width:'+o.s+'%"></div></div>'));
+ });
+ secondFace.append(el('p','','<small>接近度越高，说明你身上也藏着这一面的影子，状态不同时可能会切换。</small>'));
+ wrap.append(secondFace);
+ // plan
+ const plan=el('section','enh-card','<h2>🗓️ 7天行动计划</h2>');
+ const ul=el('ul','enh-plan');
+ DATA.plan.forEach((p,i)=>ul.append(el('li','','<i>'+(i+1)+'</i><span>'+esc(p)+'</span>')));
+ plan.append(ul);wrap.append(plan);
+ const chart=document.querySelector('.report-chart');
+ if(chart)chart.after(wrap);else titleEl.closest('.screen')?.append(wrap);
+}
+new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
+enhance();
+})();
+</script>
 </body>
 </html>
